@@ -51,6 +51,7 @@ export const SwiperComponent = ({ tvSeries, storageKey }: Props) => {
       spaceBetween={15}
       onSlideChange={handleSlideChange}
       initialSlide={getSavedIndex()}
+      slidesPerView={2}
       breakpoints={{
         320: {
           slidesPerView: 2,
@@ -93,12 +94,11 @@ export const SwiperComponent = ({ tvSeries, storageKey }: Props) => {
     >
       {tvSeries.map((show, i) => (
         <SwiperSlide key={show.id} className="bg-transparent!">
-          <div className="rounded-lg grow shadow-(--shadow-custom) border border-border translate-y-0 transition-all duration-500 lg:hover:-translate-y-4">
+          <div className="rounded-lg grow shadow-(--shadow-custom) border border-border translate-y-0 transition-transform duration-300 lg:hover:-translate-y-4">
             <Link href={`/details/${show.id}`}>
               <VerticalCard show={show} index={i} />
             </Link>
           </div>
-          <div className="swiper-lazy-preloader"></div>
         </SwiperSlide>
       ))}
     </Swiper>

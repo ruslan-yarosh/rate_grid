@@ -31,7 +31,6 @@ export const VerticalCard = ({ show, index }: Props) => {
         />
       </div>
 
-
       <div className="flex flex-col gap-4 p-3 lg:p-4 w-full">
         <h3 className="min-h-14 line-clamp-2 font-semibold text-lg lg:group-hover:underline transition duration-300">
           {`${index + 1}. ${primaryTitle}`}
