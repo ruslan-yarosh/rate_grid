@@ -52,15 +52,16 @@ export const SwiperComponent = ({ tvSeries, storageKey }: Props) => {
       onSlideChange={handleSlideChange}
       initialSlide={getSavedIndex()}
       slidesPerView={2}
+      slidesPerGroup={1}
       breakpoints={{
         320: {
           slidesPerView: 2,
-          slidesPerGroup: 2,
+          slidesPerGroup: 1,
         },
 
         450: {
           slidesPerView: 2.5,
-          slidesPerGroup: 2,
+          slidesPerGroup: 1,
         },
 
         550: {
