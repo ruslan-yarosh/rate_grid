@@ -1,36 +1,54 @@
 import { Episode } from "@/types";
-import { Rating } from "./Rating"
+import { Rating } from "./Rating";
 
 type Props = {
-  episodes: Episode[],
+  episodes: Episode[];
+};
+
+const NO_SEASON = -1;
+
+function normalizeEpisodes(episodes: Episode[]) {
+  const seasonOf = (e: Episode) => e.seasonNumber || NO_SEASON;
+
+  const zeroBased = new Set<number>();
+  for (const e of episodes) {
+    if (e.episodeNumber === 0) zeroBased.add(seasonOf(e));
+  }
+
+  const position: Record<number, number> = {};
+
+    console.log(position);
+
+
+  return episodes.map((e) => {
+    const season = seasonOf(e);
+    position[season] = (position[season] ?? 0) + 1;
+
+
+    const episodeNumber =
+      e.episodeNumber === null
+        ? position[season]
+        : e.episodeNumber + (zeroBased.has(season) ? 1 : 0);
+
+    return { ...e, season, episodeNumber };
+  });
 }
 
 export const RateGrid = ({ episodes }: Props) => {
-  const episodesBySeason = episodes.reduce<
-    Record<number, typeof episodes>
-  >((acc, episode, index) => {
-    const seasonNumber = episode.seasonNumber || -1;
-    const numVotes = episode.numVotes;
-
-    if (!numVotes) {
+  const episodesBySeason = normalizeEpisodes(episodes)
+    .filter((e) => e.numVotes)
+    .reduce<Record<number, ReturnType<typeof normalizeEpisodes>>>((acc, e) => {
+      (acc[e.season] ??= []).push(e);
       return acc;
-    }
+    }, {});
 
-    if (!episode.episodeNumber) {
-      episode.episodeNumber = index + 1;
-    }
+  const seasonEntries = Object.entries(episodesBySeason);
+  const seasons = seasonEntries.map(([season]) => season);
 
-    if (!acc[seasonNumber]) {
-      acc[seasonNumber] = [];
-    }
+  if (seasons.length === 0) return null;
 
-    acc[seasonNumber].push(episode);
-    return acc;
-  }, {});
-
-  const seasons = Object.keys(episodesBySeason);
-  const maxEpisodesPerSeason = Math.max(
-    ...Object.values(episodesBySeason).map((season) => season.length)
+  const maxEpisodeNumber = Math.max(
+    ...seasonEntries.flatMap(([, list]) => list.map((e) => e.episodeNumber))
   );
 
   return (
@@ -71,7 +89,7 @@ export const RateGrid = ({ episodes }: Props) => {
           className="grid pb-2 gap-2 w-fit"
           style={{
             gridTemplateColumns: `minmax(40px, 40px) repeat(${seasons.length}, 40px)`,
-            gridTemplateRows: `repeat(${maxEpisodesPerSeason + 1}, 40px)`,
+            gridTemplateRows: `repeat(${maxEpisodeNumber + 1}, 40px)`,
           }}
         >
           <div
@@ -88,11 +106,11 @@ export const RateGrid = ({ episodes }: Props) => {
                 gridRow: 1,
               }}
             >
-              {season === "-1" ? "No S" : `S${season}`}
+              {season === String(NO_SEASON) ? "No S" : `S${season}`}
             </div>
           ))}
 
-          {Array.from({ length: maxEpisodesPerSeason }).map((_, index) => (
+          {Array.from({ length: maxEpisodeNumber }).map((_, index) => (
             <div
               key={index}
               className="sticky z-10 left-0 -mt-2 -mb-2 bg-surface font-semibold text-center flex items-center justify-center"
@@ -102,23 +120,22 @@ export const RateGrid = ({ episodes }: Props) => {
             </div>
           ))}
 
-          {Object.entries(episodesBySeason).flatMap(
-            ([season, seasonEpisodes]) =>
-              seasonEpisodes.map((episode) => (
-                <div
-                  key={episode.id}
-                  className="flex items-center rounded-md justify-center"
-                  style={{
-                    gridColumn: season === "-1" ? seasons.length + 1 : +season + 1,
-                    gridRow: episode.episodeNumber + 1,
-                  }}
-                >
-                  <Rating rating={episode.averageRating} />
-                </div>
-              ))
+          {seasonEntries.flatMap(([, seasonEpisodes], seasonIndex) =>
+            seasonEpisodes.map((episode) => (
+              <div
+                key={episode.id}
+                className="flex items-center rounded-md justify-center"
+                style={{
+                  gridColumn: seasonIndex + 2,
+                  gridRow: episode.episodeNumber + 1,
+                }}
+              >
+                <Rating rating={episode.averageRating} />
+              </div>
+            ))
           )}
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
