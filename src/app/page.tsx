@@ -38,7 +38,7 @@ export default async function Home(props: PageProps) {
         </div>
 
         <Suspense fallback={<ShowsSliderSkeleton />}>
-          <ShowsSlider title="Most Popular TV Series" fetchType="top" />
+          <ShowsSlider title="Most Popular TV Series" fetchType="popular" />
         </Suspense>
 
         <Suspense fallback={<ShowsSliderSkeleton />}>
