@@ -9,14 +9,17 @@ type Props = {
   currentId?: string,
 }
 
-const small = (url: string) => url.replace(/@\.jpg$/, "@._V1_UX400_.jpg");
+const small = (url: string) => url.replace('/@\.jpg$/', "@._V1_UX400_.jpg");
 
 export const ShowsSlider = async ({ title, fetchType, genres = [], currentId = '' }: Props) => {
-  "use cache";
-  cacheLife('days');
-  const shows = await getSliderShows(fetchType, genres, currentId);
+  // "use cache";
+  // cacheLife('days');
+  let shows = await getSliderShows(fetchType, genres, currentId);
 
-  shows.slice(0, 20).map((el) => ({ ...el, primaryImage: el.primaryImage ? small(el.primaryImage) : el.primaryImage }));
+  shows = shows.slice(0, 20).map((el) => ({ ...el, primaryImage: el.primaryImage ? small(el.primaryImage) : el.primaryImage }));
+
+  console.log(shows[0].primaryImage)
+
 
   return (
     <div className="min-h-113 lg:min-h-125">
