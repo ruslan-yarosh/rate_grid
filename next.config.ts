@@ -22,8 +22,6 @@ const nextConfig: NextConfig = {
         search: '',
       },
     ],
-    loader: "custom",
-    loaderFile: "./src/lib/imageLoader.ts",
   },
 };
 
