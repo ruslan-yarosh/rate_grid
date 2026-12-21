@@ -6,8 +6,7 @@ import { useDebouncedCallback } from "use-debounce";
 import { IoSearchOutline, IoClose } from "react-icons/io5";
 
 export const SearchBar = () => {
-  // ПОДУМАТИ ЯК ПРИБРАТИ USEREF ЧЕРЕЗ ІНШИЙ СТИЛЬ ІКОНКИ ПОШУКУ
-
+  // try to refactor
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { replace } = useRouter();

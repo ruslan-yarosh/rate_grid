@@ -61,8 +61,9 @@ export async function getSliderShows(
   currentId = ""
 ) {
   const shows = (await getShows<TVSeries>(fetchType, genres)) ?? [];
-
-  return shows
-    .filter((el) => el.id !== currentId && el.type === "tvSeries" && el.averageRating)
+  const filteredShows = fetchType === 'popular' ? shows.slice(0, 100) : shows
+    .filter((el) => el.id !== currentId)
     .slice(0, 200);
+
+  return filteredShows;
 }

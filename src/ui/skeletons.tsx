@@ -82,25 +82,6 @@ export const VerticalCardSkeleton = () => {
   )
 }
 
-// export const TopTVShowsSkeleton = () => {
-//   return (
-//     <div className="flex flex-col gap-5 w-full md:w-6/12">
-//       <h2 className="text-xl font-bold text-pretty">Top TV Shows</h2>
-
-//       <div className="w-[100px]">
-//         <div className="flex gap-[15px] w-full overflow-hidden">
-//           <VerticalCardSkeleton />
-//           <VerticalCardSkeleton />
-//           <VerticalCardSkeleton />
-//           <VerticalCardSkeleton />
-//           <VerticalCardSkeleton />
-//           <VerticalCardSkeleton />
-//         </div>
-//       </div>
-//     </div>
-//   )
-// }
-
 export const ShowsSliderSkeleton = () => {
   return (
     <div className="relative">
@@ -133,7 +114,6 @@ export const ShowDetailsCardSkeleton = () => {
           width={185}
           height={250}
         />
-        {/* <div className="w-full h-[350px] rounded bg-border md:w-1/4" /> */}
 
         <div className="w-full flex flex-col gap-4">
           <div className="flex justify-between items-center gap-4">

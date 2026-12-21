@@ -12,7 +12,7 @@ type Props = {
 export const ShowsSlider = async ({ title, fetchType, genres = [], currentId = '' }: Props) => {
   "use cache";
   cacheLife('days');
-  const shows = await getSliderShows(fetchType, genres, currentId);
+  let shows = await getSliderShows(fetchType, genres, currentId);
 
   return (
     <div className="min-h-113 lg:min-h-125">

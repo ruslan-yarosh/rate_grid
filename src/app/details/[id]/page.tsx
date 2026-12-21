@@ -1,8 +1,4 @@
-import { fetchFromApi } from "@/utils/fetch";
-import Link from "next/link";
 import { ShowDetailsCard } from "@/components/ShowDetailsCard";
-import { ShowsSlider } from "@/components/ShowsSlider";
-import { TVSeriesDetails } from "@/types";
 import { BackBtn } from "@/components/BackBtn";
 import { Suspense } from "react";
 import { MoreLikeThisSection } from "@/components/MoreLikeThisSection";
