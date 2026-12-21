@@ -52,7 +52,7 @@ export const RateGrid = ({ episodes }: Props) => {
   );
 
   return (
-    <div className="">
+    <div>
       <ul className="flex gap-4 justify-center flex-wrap text-sm">
         <li className="flex items-center gap-1 before:bg-[#1e623d] before:h-4 before:w-4 before:block before:rounded-full">
           Awesome
@@ -80,7 +80,7 @@ export const RateGrid = ({ episodes }: Props) => {
       </ul>
 
       <div
-        className="mt-8 max-h-175 m-auto relative overflow-auto"
+        className="mt-5 max-h-175 m-auto relative overflow-auto"
         style={{
           maxWidth: (seasons.length + 1) > 25 ? "100%" : `${(seasons.length + 1) * 40 + (seasons.length + 2) * 12}px`,
         }}

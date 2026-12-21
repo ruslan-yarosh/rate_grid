@@ -23,9 +23,9 @@ export default function Page({
           <ShowDetailsCard params={params} />
         </Suspense>
 
-        {/* <Suspense fallback={<ShowsSliderSkeleton />}>
+        <Suspense fallback={<ShowsSliderSkeleton />}>
           <MoreLikeThisSection params={params} />
-        </Suspense> */}
+        </Suspense>
       </div>
     </main>
   );
