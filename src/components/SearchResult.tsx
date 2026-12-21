@@ -6,13 +6,6 @@ import { TVSeries } from "@/types";
 export const SearchResult = async ({ query }: { query: string }) => {
   const data = await fetchSearchData<TVSeries>(`primaryTitle=${query}`);
 
-  // const data: TVSeries[] = await new Promise((resolve) => {
-  //   setTimeout(async () => {
-  //     const result = await fetchSearchData<TVSeries>(`primaryTitle=${query}`);
-  //     resolve(result);
-  //   }, 5000); // Simulating a 2-second delay
-  // });
-
   return (
     <>
       {!!data.length ? (

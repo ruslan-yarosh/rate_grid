@@ -17,8 +17,6 @@ export const VerticalCard = ({ show, index }: Props) => {
     averageRating,
   } = show;
 
-  // console.log(primaryImage)
-
   return (
     <div className="group flex flex-col items-center">
       <div className="h-67 lg:h-70 max-w-48 w-full relative">

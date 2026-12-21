@@ -1,21 +1,17 @@
 "use client";
 import { useTheme } from "next-themes";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { MdLightMode , MdNightlightRound  } from "react-icons/md";
-
-const subscribe = () => () => { };
+import { useEffect, useState } from "react";
+import { MdLightMode, MdNightlightRound } from "react-icons/md";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false)
-  // const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
-  
   useEffect(() => {
     setMounted(true)
   }, [])
-  
-  if (!mounted) return <div className="size-9" />; // reserves space, avoids layout shift
+
+  if (!mounted) return <div className="size-9" />;
 
   return (
     <button

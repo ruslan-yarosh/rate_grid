@@ -17,13 +17,9 @@ function normalizeEpisodes(episodes: Episode[]) {
 
   const position: Record<number, number> = {};
 
-    console.log(position);
-
-
   return episodes.map((e) => {
     const season = seasonOf(e);
     position[season] = (position[season] ?? 0) + 1;
-
 
     const episodeNumber =
       e.episodeNumber === null
